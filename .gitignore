@@ -2,11 +2,21 @@
 *.numbers
 *.xlsx
 
+# Generated sample fixtures (also covered by *.numbers/*.xlsx above)
+sample_data/
+
 # Python
 __pycache__/
 *.pyc
 .venv/
 venv/
+.pytest_cache/
+*.egg-info/
+
+# PyInstaller build output
+build/
+dist/
+*.spec
 
 # macOS
 .DS_Store

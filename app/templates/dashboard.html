@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Linnie Finances</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="app-name">Linnie Finances</span>
+        <span class="greeting" id="greeting">
+          {% if display_name %}Hey {{ display_name }}{% else %}Your spending{% endif %}
+        </span>
+      </div>
+      <div class="header-actions">
+        <a class="btn-link" href="/setup">Change file</a>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn" data-tab="dashboard" type="button">Dashboard</button>
+      <button class="tab-btn" data-tab="ledger" type="button">Ledger</button>
+    </nav>
+
+    <section class="tab-panel" id="panel-dashboard">
+      <div class="period-bar">
+        <div class="period-toggle" id="period-toggle">
+          <button data-period="week" type="button">Week</button>
+          <button data-period="month" type="button">Month</button>
+          <button data-period="year" type="button">Year</button>
+        </div>
+        <div class="period-nav">
+          <button class="period-nav-btn" id="period-prev" type="button" aria-label="Previous period">&larr;</button>
+          <span class="period-label" id="period-label">&nbsp;</span>
+          <button class="period-nav-btn" id="period-next" type="button" aria-label="Next period">&rarr;</button>
+        </div>
+      </div>
+
+      <div id="dashboard-content" class="loading-state">Loading&hellip;</div>
+    </section>
+
+    <section class="tab-panel" id="panel-ledger">
+      <div class="ledger-toolbar">
+        <input class="text-input search-input" id="ledger-search" type="text" placeholder="Search by merchant\u2026" />
+      </div>
+      <div class="filter-tags" id="ledger-tags"></div>
+      <div id="ledger-content" class="loading-state">Loading&hellip;</div>
+    </section>
+  </div>
+
+  <script id="init-data" type="application/json">
+    {{ {"last_tab": last_tab, "last_period_type": last_period_type} | tojson }}
+  </script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
