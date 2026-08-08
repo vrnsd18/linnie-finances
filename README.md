@@ -1,6 +1,6 @@
 # Linnie Finances
 
-A personal finance tracker built for two people (Varun & Linnie) to automatically see their card spending without maintaining a manual spreadsheet by hand.
+"Linnie Finances" is the name of the app - it is used by two people, Varun and Shachi, to automatically see each other's card spending without maintaining a manual spreadsheet by hand. Both users should be able to see both users' spending, not just their own.
 
 ## The idea
 
@@ -8,7 +8,7 @@ Today, spending is tracked by hand in an Apple Numbers spreadsheet. The goal is 
 
 1. Every Apple Pay transaction on a card automatically becomes a row in a `.numbers` file (via an iOS Shortcuts automation), synced through iCloud Drive.
 2. A native macOS app reads that file directly (no upload/import step) and shows weekly/monthly dashboards: totals, per-merchant breakdown, per-card breakdown, and per-category breakdown (e.g. groceries, dining out, discretionary).
-3. Both Varun and Linnie can download the app and run it on their own Mac, pointed at the same shared `.numbers` file in iCloud.
+3. Both Varun and Shachi can download the app and run it on their own Mac, pointed at the same shared `.numbers` file in iCloud - each of them can see both of their spending, not just their own.
 
 ## Current scope (v1)
 
