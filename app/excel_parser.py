@@ -288,13 +288,18 @@ def parse_numbers(path) -> ParseResult:
         raise ExcelParseError("The file has no sheets/tables to read.")
 
     table = sheets[0].tables[0]
-    rows_iter = iter(table.rows(values_only=True))
-    try:
-        header_row = next(rows_iter)
-    except StopIteration:
+    rows_iter = enumerate(table.rows(values_only=True), start=1)
+
+    header_row = None
+    for _, row in rows_iter:
+        if row is not None and any(cell is not None for cell in row):
+            header_row = row
+            break
+
+    if header_row is None:
         raise ExcelParseError("The file is empty (no header row found).")
 
-    return _build_parse_result(header_row, enumerate(rows_iter, start=2))
+    return _build_parse_result(header_row, rows_iter)
 
 
 def parse_workbook(path, filename: Optional[str] = None) -> ParseResult:

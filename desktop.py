@@ -41,7 +41,7 @@ class Api:
             return None
         file_types = ("Numbers or Excel files (*.numbers;*.xlsx)", "All files (*.*)")
         result = self.window.create_file_dialog(
-            webview.FileDialog.OPEN, allow_multiple=False, file_types=file_types
+            webview.OPEN_DIALOG, allow_multiple=False, file_types=file_types
         )
         if not result:
             return None
