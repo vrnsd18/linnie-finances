@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Linnie Finances - Setup</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="setup-shell">
+    <div class="setup-card">
+      <div class="brand">Linnie Finances</div>
+      <h1>Let's get set up</h1>
+      <p class="lead">
+        Choose the <span class="mono">.numbers</span> (or <span class="mono">.xlsx</span>) file
+        where your card transactions live. Linnie Finances only reads it - it never edits or
+        moves it.
+      </p>
+
+      <div class="field-group">
+        <label class="field-label" for="display-name">What should we call you? (optional)</label>
+        <input
+          class="text-input"
+          id="display-name"
+          type="text"
+          placeholder="e.g. Varun"
+          value="{{ display_name }}"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">Your transaction file</span>
+        <button class="btn btn-secondary" id="choose-file-btn" type="button">Choose file&hellip;</button>
+        <div class="file-chosen" id="file-chosen-label">
+          {% if configured_path %}Currently: {{ configured_path }}{% else %}No file selected yet{% endif %}
+        </div>
+        <div class="dev-note" id="dev-mode-note" style="display: none">
+          Running outside the packaged app, so the native file picker isn't available here.
+          Paste an absolute path for local testing - the real app always uses the native
+          picker above.
+          <input class="text-input" id="dev-path-input" type="text" placeholder="/path/to/file.numbers" style="margin-top: 8px" />
+        </div>
+      </div>
+
+      <div class="error-banner" id="error-banner"></div>
+
+      <div class="setup-actions">
+        <button class="btn btn-primary" id="continue-btn" type="button" disabled>Continue</button>
+        {% if allow_cancel %}
+        <a class="btn-link" href="/" style="text-align: center">Back to dashboard</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='setup.js') }}"></script>
+</body>
+</html>
