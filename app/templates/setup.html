@@ -23,7 +23,7 @@
           class="text-input"
           id="display-name"
           type="text"
-          placeholder="e.g. Varun"
+          placeholder="e.g. Alex"
           value="{{ display_name }}"
           autocomplete="off"
         />
@@ -36,9 +36,10 @@
           {% if configured_path %}Currently: {{ configured_path }}{% else %}No file selected yet{% endif %}
         </div>
         <div class="dev-note" id="dev-mode-note" style="display: none">
-          Running outside the packaged app, so the native file picker isn't available here.
-          Paste an absolute path for local testing - the real app always uses the native
-          picker above.
+          You're running in a browser, which can't open a file picker for this.
+          Paste the full path to your file instead. On a Mac, right-click the file in Finder,
+          hold Option, and choose "Copy as Pathname". On Windows, right-click it and choose
+          "Copy as path".
           <input class="text-input" id="dev-path-input" type="text" placeholder="/path/to/file.numbers" style="margin-top: 8px" />
         </div>
       </div>
