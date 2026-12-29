@@ -1,9 +1,7 @@
 """HTTP routes for Linnie Finances.
 
-Replaces the `fm/finances-webapp-1` prototype's stateless "upload a file,
-get one JSON response back" model with a persistent, configured-file
-model: `/` renders the first-launch setup screen until a valid
-`.numbers`/`.xlsx` path is configured (hard requirement 2), after which it
+`/` renders the first-launch setup screen until a valid
+`.numbers`/`.xlsx` path is configured, after which it
 renders the Dashboard/Ledger shell; `/api/dashboard` and
 `/api/transactions` read the configured file on every request through
 `app/cache.py`'s mtime-gated cache, so they're cheap to poll but always
@@ -93,7 +91,8 @@ def register(app: Flask) -> None:
             raw_path = (data.get("numbers_path") or "").strip()
             if not raw_path:
                 return jsonify(error="No file was selected."), 400
-            path = Path(raw_path)
+            # "Copy as path" on Windows adds quotes; people also type ~.
+            path = Path(raw_path.strip("\"'")).expanduser()
             if path.suffix.lower() not in SUPPORTED_EXTENSIONS:
                 return (
                     jsonify(error=f"Please choose a {' or '.join(SUPPORTED_EXTENSIONS)} file."),

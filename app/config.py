@@ -2,17 +2,17 @@
 view-state (last tab, last period granularity), persisted as a JSON file
 outside the `.app` bundle.
 
-Default location: `~/Library/Application Support/Linnie Finances/config.json`
-(the standard macOS location for a non-sandboxed app's own preferences,
-independent of how the app is packaged - see
-`data/finances-macos-app-research/report.md` section 3). Tests (and local
-dev, if wanted) can redirect this to a scratch directory via the
+Default location, by system:
+
+- macOS: `~/Library/Application Support/Linnie Finances/config.json`
+- Windows: `%APPDATA%\\Linnie Finances\\config.json`
+- Linux: `~/.config/Linnie Finances/config.json` (or `$XDG_CONFIG_HOME`)
+
+Tests can redirect this to a scratch directory via the
 `LINNIE_FINANCES_CONFIG_DIR` environment variable so nothing ever touches
 a real user's actual preferences file.
 
-Writes use the same temp-file + `os.replace()` atomic-replace pattern
-`data/finances-tech-research/report.md` section 6 validated for the
-canonical workbook, so a crash or a concurrent read mid-write can never
+Writes go to a temp file, then `os.replace()`, so a crash or a concurrent read mid-write can never
 leave a half-written, corrupt config.json behind.
 """
 
@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import tempfile
 from pathlib import Path
 from typing import Optional
@@ -41,7 +42,13 @@ def config_dir() -> Path:
     override = os.environ.get("LINNIE_FINANCES_CONFIG_DIR")
     if override:
         return Path(override)
-    return Path(os.path.expanduser("~/Library/Application Support")) / APP_SUPPORT_DIR_NAME
+    if sys.platform == "darwin":
+        base = Path.home() / "Library" / "Application Support"
+    elif sys.platform == "win32":
+        base = Path(os.environ.get("APPDATA") or Path.home() / "AppData" / "Roaming")
+    else:
+        base = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+    return base / APP_SUPPORT_DIR_NAME
 
 
 def config_path() -> Path:
@@ -97,7 +104,7 @@ def is_configured(config: Optional[dict] = None) -> bool:
     """True if `config`'s numbers_path points at a real, readable file of
     a supported extension. Never raises - an unreadable/missing path just
     means "not configured", which sends the user back to setup rather than
-    crashing (hard requirement 3).
+    crashing.
     """
     if config is None:
         config = load_config()

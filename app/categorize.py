@@ -1,26 +1,17 @@
 """Rule-based merchant -> (category, subcategory) classification.
 
-Plain Python, no ML, no third-party service, per
-`data/finances-tech-research/report.md` section 5: an ordered list of
+Plain Python, no ML, no third-party service: an ordered list of
 `(pattern, category, subcategory)` rules, matched case-insensitively
 against the merchant text, first-match-wins. Any merchant matching
 nothing falls into an explicit "Uncategorized" bucket rather than being
 silently swallowed into an existing category.
 
-The parent/sub-category taxonomy (Dining Out, Living Expenses,
-Discretionary, Transport, Medical / Coffee, Restaurant, Groceries,
-Gas/Electrics, Entertainment, Gym, Subscriptions, ...) is the real one
-documented in this task's prior research context rather than an invented
-one. The exact parent -> sub-category grouping below (e.g. "Coffee" and
-"Restaurant" under "Dining Out"; "Gas/Electrics" under "Living Expenses")
-is this module's own reasonable default mapping - the source material
-that named the taxonomy didn't spell out every parent/child pairing, so
-treat these groupings as an editable starting point, not gospel.
+The categories and merchants below are a US-centric starting point. Edit
+them to match where you shop.
 
 This is deliberately a plain, hand-editable table: adding a merchant or a
 whole new category is a one-line diff, no new infrastructure, no schema
-migration. `RECATEGORIZE.md`-style bulk re-runs aren't needed at this data
-volume - `app/cache.py`'s mtime-gated cache already re-parses (and
+migration. No bulk re-runs are needed either: `app/cache.py`'s mtime-gated cache already re-parses (and
 therefore re-categorizes) the whole file every time it changes on disk.
 """
 

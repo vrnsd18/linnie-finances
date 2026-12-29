@@ -1,10 +1,7 @@
 """mtime-gated cache for the configured workbook.
 
-Per `data/finances-tech-research/report.md` section 4: "Use an mtime
-check on the canonical workbook, gated behind a small cache, so a
-dashboard request only re-parses when the file has actually changed
-since the last read." No `watchdog`/file-watching dependency needed at
-this data volume - every request just checks `os.path.getmtime()`
+No `watchdog`/file-watching dependency is needed at this data volume:
+every request just checks `os.path.getmtime()`
 (a cheap stat syscall) and only re-parses (and re-categorizes) when the
 file's mtime has actually moved since the last read.
 """

@@ -1,10 +1,7 @@
-"""Parsing of the captain-configured transaction-log file.
+"""Parsing of the configured transaction file.
 
-Ported from the `fm/finances-webapp-1` prototype's upload-and-view parser,
-adapted for v1's "read a configured file from disk" model instead of
-"parse an uploaded stream": both `.xlsx` and `.numbers` are now read by
-filesystem path (numbers-parser always required a real path; `.xlsx` now
-does too, since there's no upload stream anymore).
+Both `.xlsx` and `.numbers` files are read directly from disk by path.
+Nothing is uploaded.
 
 The source file's exact column headers/order are not guaranteed, so
 columns are detected by matching header text against known synonyms
@@ -84,7 +81,7 @@ class ParseResult:
 # Header synonyms used to detect columns regardless of exact wording/order.
 # Checked as an exact match first, then as a substring match, so headers
 # like "Merchant Name" or "Card Used" are still recognized. Cell values in
-# the real .numbers file have trailing whitespace on some headers (e.g.
+# some .numbers files have trailing whitespace on headers (e.g.
 # "Merchant ", "Amount ") - _normalize_header strips that before matching.
 _COLUMN_SYNONYMS = {
     "date": ("date", "transaction date", "txn date", "posted", "posted date"),

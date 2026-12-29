@@ -1,16 +1,11 @@
 """Aggregation of parsed transactions into weekly/monthly/yearly spending
 summaries.
 
-Ported from the `fm/finances-webapp-1` prototype's `_Period`/`group_by_period`
-core (kept close to as-is per the migration guidance in
-`data/finances-tech-research/report.md` section 8) and extended for v1:
-
-- a `by_category` breakdown alongside the existing `by_merchant`/`by_card`
-  (section 5 of that report), plus an `uncategorized_count` so gaps in
-  `app/categorize.py`'s rule table are visible rather than silently
-  absorbed;
-- a `year` period type, alongside the existing `week`/`month`;
-- `get_dashboard()`, a new calendar-anchored summary for a single period
+- `group_by_period()` lists every week, month or year present in the data,
+  with `by_merchant`, `by_card` and `by_category` breakdowns, plus an
+  `uncategorized_count` so gaps in `app/categorize.py`'s rule table are
+  visible rather than silently absorbed;
+- `get_dashboard()` is a calendar-anchored summary for a single period
   (current spend, delta vs. the immediately-prior period, recent
   transactions, category breakdown) used by the Dashboard screen -
   distinct from `group_by_period()`, which lists *every* period actually
