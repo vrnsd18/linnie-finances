@@ -1,14 +1,13 @@
 /* Setup screen: picks the .numbers/.xlsx path via pywebview's native file
- * dialog (never a hand-typed path in the packaged app - hard requirement
- * 2), then POSTs it to /api/config and reloads into the dashboard.
+ * dialog (never a hand-typed path in the packaged app), then POSTs it to /api/config and reloads into the dashboard.
  *
  * The native dialog only exists when this page is running inside the
  * packaged pywebview window (it's bridged through `window.pywebview.api`,
  * set up by desktop.py's `Api` class). When there's no pywebview bridge -
- * i.e. this page loaded in a plain browser during local development -
+ * i.e. this page loaded in a plain browser through run.py -
  * there is no way for a web page to learn a real absolute filesystem
  * path (browsers deliberately don't expose one), so a manual path field
- * is shown instead, clearly labeled as a dev-only fallback.
+ * is shown instead.
  */
 (function () {
   const chooseBtn = document.getElementById("choose-file-btn");
@@ -110,7 +109,7 @@
   });
 
   // Give pywebview's injected bridge a moment to attach; if it never
-  // shows up, this is a plain-browser dev session, so fall back.
+  // shows up, this is a plain browser, so fall back.
   setTimeout(() => {
     if (!hasNativeApi()) {
       enableDevFallback();
