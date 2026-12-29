@@ -1,10 +1,9 @@
 #!/bin/bash
 # Build the double-clickable "Linnie Finances.app" with PyInstaller.
 #
-# Apple Silicon (arm64) only, per the captain's direction - both real
-# users are on Apple Silicon Macs, so this deliberately doesn't attempt a
-# universal2/Intel build. Run this on an Apple Silicon Mac with the dev
-# dependencies installed (`pip install -r requirements-dev.txt`).
+# PyInstaller builds for the Mac it runs on: an Apple Silicon Mac makes an
+# Apple Silicon app, an Intel Mac makes an Intel app. Only Apple Silicon has
+# been tested. Needs `pip install -r requirements-dev.txt` first.
 #
 # Usage (from the repo root):
 #   ./packaging/build_app.sh
@@ -17,7 +16,7 @@ cd "$(dirname "$0")/.."
 
 if [[ "$(uname -m)" != "arm64" ]]; then
   echo "warning: not running on arm64 (uname -m says $(uname -m))." >&2
-  echo "PyInstaller builds for the architecture it runs on - v1 targets Apple Silicon only." >&2
+  echo "The app will only run on Macs like this one, and that hasn't been tested." >&2
 fi
 
 rm -rf build dist
