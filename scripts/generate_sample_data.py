@@ -1,7 +1,6 @@
 """Generate representative sample transaction-log files (.xlsx and .numbers).
 
-Ported from the `fm/finances-webapp-1` prototype's fixture builder, with a
-wider merchant list so the generated data actually exercises every
+The data is made up. The merchant list exercises every
 category/subcategory in `app/categorize.py`'s default rule set (including
 at least one merchant that intentionally falls into "Uncategorized").
 
