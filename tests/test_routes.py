@@ -72,12 +72,12 @@ def test_post_config_accepts_a_real_file_and_persists_it(tmp_path):
     build_workbook(seed=1, weeks=1).save(path)
 
     client = _client()
-    resp = client.post("/api/config", json={"numbers_path": str(path), "display_name": "Varun"})
+    resp = client.post("/api/config", json={"numbers_path": str(path), "display_name": "Alex"})
     assert resp.status_code == 200
     body = resp.get_json()
     assert body["configured"] is True
     assert body["numbers_path"] == str(path)
-    assert body["display_name"] == "Varun"
+    assert body["display_name"] == "Alex"
 
     # a follow-up GET / now renders the dashboard shell, not setup
     resp2 = client.get("/")
@@ -189,7 +189,7 @@ def test_transactions_sorted_by_date_descending(tmp_path):
 
 
 def test_no_person_filter_or_shared_view_exists_anywhere_in_the_api(tmp_path):
-    """Hard requirement 1: no combined/household view, no per-transaction
+    """No combined/household view, no per-transaction
     "who made this" field, no personFilter-shaped concept anywhere.
     """
     _configure_sample_file(tmp_path, weeks=3)
@@ -201,9 +201,15 @@ def test_no_person_filter_or_shared_view_exists_anywhere_in_the_api(tmp_path):
     for blob in (dashboard, txns):
         serialized = str(blob).lower()
         assert "person" not in serialized
-        assert "shachi" not in serialized
-        assert "varun" not in serialized
         assert "both" not in serialized
 
     for txn in txns["transactions"]:
         assert set(txn.keys()) == {"date", "card", "merchant", "amount", "category", "subcategory", "row"}
+
+
+def test_a_pasted_path_may_be_wrapped_in_quotes(tmp_path):
+    path = tmp_path / "spending.xlsx"
+    build_workbook(weeks=1).save(path)
+    resp = _client().post("/api/config", json={"numbers_path": f'"{path}"'})
+    assert resp.status_code == 200
+    assert resp.get_json()["numbers_path"] == str(path)

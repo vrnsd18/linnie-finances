@@ -1,5 +1,5 @@
-"""Tests for app/cache.py's mtime-gated parse cache (hard requirement 5:
-only re-parse when the configured file has actually changed on disk)."""
+"""Tests for app/cache.py's mtime-gated parse cache:
+only re-parse when the configured file has actually changed on disk."""
 
 import os
 import time

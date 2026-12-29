@@ -8,7 +8,9 @@ this suite, so none of this ever touches a real
 
 import json
 
-from app.config import DEFAULT_CONFIG, config_path, is_configured, load_config, save_config
+import pytest
+
+from app.config import DEFAULT_CONFIG, config_dir, config_path, is_configured, load_config, save_config
 
 
 def test_load_config_returns_defaults_when_no_file_exists():
@@ -16,11 +18,11 @@ def test_load_config_returns_defaults_when_no_file_exists():
 
 
 def test_save_and_reload_round_trips():
-    save_config(numbers_path="/tmp/whatever.numbers", display_name="Varun")
+    save_config(numbers_path="/tmp/whatever.numbers", display_name="Alex")
 
     config = load_config()
     assert config["numbers_path"] == "/tmp/whatever.numbers"
-    assert config["display_name"] == "Varun"
+    assert config["display_name"] == "Alex"
     # untouched keys keep their defaults
     assert config["last_tab"] == "dashboard"
 
@@ -94,3 +96,20 @@ class TestIsConfigured:
         f.write_bytes(b"placeholder")
         save_config(numbers_path=str(f))
         assert is_configured() is True
+
+
+@pytest.mark.parametrize(
+    "platform, env, expected",
+    [
+        ("darwin", {}, ("Library", "Application Support")),
+        ("win32", {"APPDATA": "appdata"}, ("appdata",)),
+        ("linux", {"XDG_CONFIG_HOME": "xdg"}, ("xdg",)),
+    ],
+)
+def test_config_dir_follows_the_systems_convention(monkeypatch, tmp_path, platform, env, expected):
+    monkeypatch.delenv("LINNIE_FINANCES_CONFIG_DIR", raising=False)
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setattr("app.config.sys.platform", platform)
+    for key, value in env.items():
+        monkeypatch.setenv(key, str(tmp_path / value))
+    assert config_dir() == tmp_path.joinpath(*expected, "Linnie Finances")
