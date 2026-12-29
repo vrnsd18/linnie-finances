@@ -4,8 +4,7 @@ Starts the Flask app (from `app.create_app()`) on a background thread
 bound to `127.0.0.1` only (never `0.0.0.0` - this is a single-user local
 app, not a service, and the dev server should never be reachable from
 the network), then opens a real Cocoa/WKWebView window via `pywebview`
-pointed at it - a native window, not a browser tab, per
-`data/finances-macos-app-research/report.md`.
+pointed at it - a native window, not a browser tab.
 
 This is the script PyInstaller packages (`pyinstaller --windowed
 desktop.py`, see `packaging/build_app.sh`). `run.py` is the separate,
@@ -64,10 +63,10 @@ def _wait_for_server(port: int, timeout: float = 20.0, interval: float = 0.5) ->
     A short grace sleep before the first attempt, then a handful of
     widely-spaced retries, bounded by `timeout`. Flask/Werkzeug startup
     is fast in practice (well under a second, packaged or not - measured
-    hands-on during v1 development), so this is mostly a safety margin
+    hands-on), so this is mostly a safety margin
     for a slow cold start on an underpowered Mac, not a routine wait.
 
-    Sharp edge found and fixed during v1 development, worth knowing if
+    Sharp edge worth knowing if
     this ever seems to hang again while iterating on packaging: repeatedly
     rebuilding and relaunching a `.app` under the *same* bundle identifier
     can leave stale/corrupted state in `~/Library/WebKit/<bundle-id>/`
